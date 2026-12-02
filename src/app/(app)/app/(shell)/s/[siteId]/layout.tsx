@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { AppShell } from "@/components/sidebar/app-shell";
+import { RememberSite } from "@/components/sidebar/remember-site";
 import { getAccessibleSites } from "@/lib/auth/accessible-sites";
 import { requireSiteAccess } from "@/lib/auth/require-access";
 import { getDashboardDictionary } from "@/lib/i18n/dictionaries/dashboard";
@@ -42,6 +43,9 @@ export default async function SiteShellLayout({
       badges={{}}
       exitLabel={exitLabel}
     >
+      {/* Remember this site for the cross-site surfaces (/app/me), whose URL
+          carries no site segment — see lib/sites/last-site.ts. */}
+      <RememberSite siteId={siteId} />
       {children}
     </AppShell>
   );
